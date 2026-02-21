@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Daily Tips</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">✔ TOP DAILY TIPS</div>
+  <div class="nav-tabs">
+    <button class="tab active" onclick="switchTab('value',event)">Value Bets</button>
+    <button class="tab" onclick="switchTab('strategie',event)">Strategie Bets</button>
+    <button class="tab" onclick="switchTab('history',event)">History</button>
+  </div>
+  <div class="actions">
+    <button onclick="toggleAdmin()" class="admin-btn">Admin</button>
+  </div>
+</header>
+
+<main class="container">
+
+<!-- FILTER PANEL -->
+<section id="filters" class="glass">
+  <input type="text" id="search" placeholder="Search team, league..." oninput="renderValue()">
+  <input type="number" id="minProb" placeholder="Min Probability %" oninput="renderValue()">
+  <button onclick="renderValue()">Filter</button>
+  <input type="file" id="csvFile" class="hidden" accept=".csv" onchange="handleCSV(event)">
+  <button id="uploadBtn" class="hidden" onclick="document.getElementById('csvFile').click()">Upload CSV</button>
+</section>
+
+<!-- VALUE TABLE -->
+<section id="value" class="tabPage">
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>League</th>
+        <th>Home</th>
+        <th>Away</th>
+        <th>Market</th>
+        <th>Probability</th>
+        <th>Odds</th>
+        <th>Edge</th>
+        <th>Bookie</th>
+      </tr>
+    </thead>
+    <tbody id="valueBody"></tbody>
+  </table>
+</section>
+
+<!-- STRATEGIE TABLE -->
+<section id="strategie" class="tabPage hidden">
+  <button class="addBtn" onclick="addStrategie()">+ Add Strategy</button>
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Description</th>
+        <th>Total Odds</th>
+        <th>Notes</th>
+        <th>Delete</th>
+      </tr>
+    </thead>
+    <tbody id="strategieBody"></tbody>
+  </table>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="tabPage hidden">
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Description</th>
+        <th>Odds</th>
+        <th>Stake</th>
+        <th>Result</th>
+        <th>Profit</th>
+      </tr>
+    </thead>
+    <tbody id="historyBody"></tbody>
+  </table>
+
+  <div class="statsBox">
+    <div id="stats"></div>
+    <canvas id="profitChart"></canvas>
+  </div>
+</section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
